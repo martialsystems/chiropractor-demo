@@ -456,7 +456,7 @@ chat:
     - k: [insurance, referral, coverage, covered, medicare]
       a: It depends on your plan. Call the front desk with your plan details and they can explain what's covered.
       n: {q: "Want the front desk to call you?", c: true}
-    - k: [emergency, urgent, severe, numbness, weakness, chest, 911]
+    - k: [emergency, urgent, severe, numbness, weakness, chest, "911"]
       a: For chest pain, trouble breathing, sudden weakness or numbness, or a serious injury, call 911 or go to the nearest emergency room. We're not an emergency service.
     - k: [area, where, parking, park, address, location, directions]
       a: We're at {street}, {city}, with free parking and a step-free entrance. See [visit us](./#area).
