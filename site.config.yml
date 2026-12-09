@@ -40,8 +40,8 @@ business:
   short_name: Willowbend                                  # short form used inside sentences
   trade: chiropractic clinic                          # used in demo notices and the privacy page
   schema_type: MedicalBusiness                        # for Google. Leave as is.
-  phone: (970) 555-0186                               # 10 digits; every call button uses it
-  email: front.desk@willowbendchiro.example
+  phone: (219) 207-2847                               # 10 digits; every call button uses it
+  email: Sam@martialsys.net
   license: Licensed chiropractor · New patients welcome # optional footer line, or ""
   address:
     street: 71 Aspen Court, Suite 3
