@@ -1,0 +1,466 @@
+# =====================================================================================
+#  SITE.CONFIG.YML  -  the ONE file you edit to make this website yours.
+# =====================================================================================
+#  1. Change the text after each colon.   2. Swap the pictures in /photos (same file names, or
+#  update the paths below).   3. Save, push to GitHub, and the site rebuilds in about a minute.
+#
+#  Rules of thumb
+#   * Keep the indentation (the spaces at the start of each line) exactly as it is.
+#   * Wrap text in "quotes" if it contains a colon (:) or starts with a symbol.
+#   * Lines starting with # are notes to you. They never show on the site.
+#   * You can write {phone}, {email}, {company}, {short}, {city}, {region}, {state}, {street}
+#     and {hours} inside any text.
+#     They are replaced with the values from the "business" section, so you only type them once.
+#   * Text can contain a link like [words to click](page.html). A blank line starts a new paragraph
+#     (use "text: |-" instead of "text: >-" for a field that needs one).
+#   * To add a service, review, FAQ or town, copy one "- " item and edit the copy.
+#   * No prices are shown anywhere on this template. Add your own only if the client asks.
+# =====================================================================================
+
+# ---------- 1. SITE SETTINGS ----------------------------------------------------------
+site:
+  # The public web address of the finished site, with https:// and a final slash.
+  url: https://martialsystems.github.io/chiropractor-demo/
+  # true  = shows "demo / fictional company" notices (for sales demos).
+  # false = a real client site: removes every demo notice.
+  demo: true
+  # Where the quote form sends requests. Leave "" and the form only shows a confirmation.
+  # Works with any form service that accepts a normal form post and returns JSON
+  # (for example Formspree or Web3Forms): paste the endpoint address they give you.
+  form_endpoint: ""
+  # Extra hidden fields some form services need, like  access_key: "your-key". Usually empty.
+  form_extra_fields: {}
+  # Show "Site by Martial Web Studios" in the footer of a real (demo: false) site.
+  show_credit: true
+
+# ---------- 2. BUSINESS ---------------------------------------------------------------
+business:
+  name: Willowbend Chiropractic
+  tagline: "{city}, {region} · gentle, unhurried care" # small line under the name in the header
+  short_name: Willowbend                                  # short form used inside sentences
+  trade: chiropractic clinic                          # used in demo notices and the privacy page
+  schema_type: MedicalBusiness                        # for Google. Leave as is.
+  phone: (970) 555-0186                               # 10 digits; every call button uses it
+  email: front.desk@willowbendchiro.example
+  license: Licensed chiropractor · New patients welcome # optional footer line, or ""
+  address:
+    street: 71 Aspen Court, Suite 3
+    city: Harrow Ridge
+    state: CO
+    state_full: Colorado                             # written out, used in titles
+    zip: "81000"
+  hours:                                              # one line per day or group of days
+    - days: Mon – Thu
+      time: 8:00 AM – 5:00 PM
+    - days: Fri
+      time: 8:00 AM – 12:00 PM
+    - days: Sat – Sun
+      time: Closed
+  hours_note: Appointments are recommended. The front desk answers calls during office hours and returns messages the same business day.
+  social:                                             # delete a line you don't use, or leave url ""
+    - label: Facebook
+      url: ""
+    - label: Instagram
+      url: ""
+    - label: Google reviews
+      url: ""
+
+# ---------- 3. LOOK: colours and logo mark ---------------------------------------------
+theme:
+  primary: "#1e1b4b"        # dark colour: header marks, dark bands, footer accents. Must be dark.
+  accent: "#3730a3"         # buttons and highlights. Must be dark enough for white text.
+  accent_light: "#c7d2fe"   # accent used on dark backgrounds. Optional.
+  link: ""                  # text link colour. Leave "" to use a darker accent.
+  heading_font: sans         # headline font: sans | serif | rounded (system fonts, nothing to download)
+  radius: 14                # corner rounding in pixels: 0 = square, up to 24 = very round
+
+logo:
+  icon: spine               # tree | gable | house | hammer | wrench | drop | bolt | leaf | snowflake | flame | sparkle | cup | spine
+
+# ---------- 4. BUTTON AND MENU WORDS ---------------------------------------------------
+labels:
+  nav_services: Care
+  nav_process: How it works
+  nav_reviews: Reviews
+  nav_area: Visit us
+  nav_faq: FAQ
+  services_heading: How we can help                  # heading above the services
+  call_label: Call the office                         # tiny label above the phone number in the header
+  cta_short: Request a visit                          # header button, mobile bar, footer link
+  cta_long: Request an appointment                    # hero button
+  cta_request: Request an appointment                 # button in the bottom banner
+  cta_dock: Appointment                               # word on the floating contact bar
+  hours_heading: Office hours
+  address_label: "Clinic:"
+  faq_help: "Don't see yours? Call"
+
+# ---------- 5. HOME PAGE ---------------------------------------------------------------
+home:
+  search:                                             # what Google shows
+    title: "{company} | Chiropractor in {city}, {region}"
+    description: >-
+      A calm, welcoming chiropractic clinic in {city}, {region}. Spinal assessments, gentle adjustments,
+      posture guidance and movement advice. New patients welcome. Call {phone}.
+    share_text: "Gentle chiropractic care, posture guidance and movement advice in {city}, {region}."
+
+  hero:                                               # the first screen
+    layout: split                                     # split = text beside the photo, overlay = text over a full-width photo
+    eyebrow: "Chiropractic care · {city}, {region}"
+    headline: Care that listens first.
+    intro: >-
+      A calm clinic where you get time, clear explanations and a plan that fits your life. We start with a
+      conversation and an assessment, then decide together what makes sense.
+    highlights:                                       # three short proof points
+      - Unhurried visits
+      - Plain-language explanations
+      - New patients welcome
+    photo: /photos/hero.jpg
+    photo_description: >-
+      Bright, calm treatment room with a padded adjustment table with white paper cover, a wooden shelf with plants
+      and a large window with soft daylight
+    photo_caption: A treatment room at the clinic
+
+  at_a_glance:                                        # the strip under the hero (4 items)
+    - title: Time to talk
+      detail: Your history and goals first
+    - title: Clear explanations
+      detail: Plain language, no pressure
+    - title: Gentle techniques
+      detail: Tell us what feels right
+    - title: New patients welcome
+      detail: Same-week requests
+  services:
+    intro: >-
+      Care for adults and teenagers, focused on how you move and feel day to day. Chiropractic care isn't right
+      for everyone, and we'll tell you honestly if we think another provider would be a better fit.
+    items:                                            # each service has a photo; the last card can link to the extra page (section 6)
+      - title: Spinal and posture assessments
+        text: >-
+          A careful look at how you stand, sit and move, plus a conversation about your history and goals. This helps us decide
+          whether chiropractic care makes sense for you.
+        photo: /photos/assess.jpg
+        photo_description: Hands resting on an anatomical model of a spine beside a clipboard with a blank form
+        anchor: assessment
+      - title: Gentle adjustments
+        text: >-
+          Hands-on adjustments chosen with you, from light, low-force techniques to more traditional ones. Results vary from person to person,
+          and you can say stop at any time.
+        photo: /photos/adjust.jpg
+        photo_description: Person lying face down on a treatment table in a gray t-shirt with a practitioner's hands resting on the upper back
+        anchor: adjustments
+      - title: Posture and desk setup
+        text: >-
+          Practical tips for your chair, screen and daily routine. Many people find that small changes to a workspace make long days
+          feel easier.
+        photo: /photos/posture.jpg
+        photo_description: Bright home office with a laptop on a stand, an ergonomic mesh chair, a plant and a cup on a wooden desk
+        anchor: posture
+      - title: Movement guidance
+        text: >-
+          Simple stretches and strengthening ideas you can do at home, shown in the clinic and written down so you can
+          remember them. Matched to your comfort and ability.
+        photo: /photos/movement.jpg
+        photo_description: Rolled exercise mat, colorful resistance bands, a stability ball and light dumbbells on a bright studio floor
+        anchor: movement
+      - title: Your first visit
+        text: |-
+          Not sure what to expect? Here's how a first appointment works, from forms to follow-up.
+
+          [See what happens at a first visit](first-visit.html)
+        photo: /photos/firstvisit.jpg
+        photo_description: Clinic reception desk with a clipboard of intake forms, a pen, a small plant and a glass of water
+        anchor: first-visit
+    last_card:
+      title: Wondering if we're the right fit?
+      text: >-
+        Tell us what's going on and what you'd like from care. We'll be honest about whether we can help, and point you to
+        another provider if we can't.
+      button: Request an appointment
+
+  band:                                               # the dark call-to-action band
+    label: Spending long days at a desk?
+    headline: Small changes to how you sit can make the day feel better.
+    text: >-
+      Our posture and desk-setup guidance is free to anyone who books a visit. We'll look at your workspace, in person
+      or from photos you send, and suggest simple adjustments.
+    button: See your first visit
+    photo: /photos/band.jpg
+    photo_description: >-
+      Stack of smooth gray stones beside a green plant and a rolled cream towel on a light wooden surface
+
+  why:
+    label: Why {short}
+    headline: Unhurried care, in plain language.
+    text: >-
+      We opened in {city} in 2012 to offer care that feels calm and personal. Appointments are scheduled with
+      time to talk, not squeezed between others.
+    points:
+      - title: Time to talk
+        text: >-
+          Your first visit starts with a conversation about your history, your goals and your questions.
+      - title: Clear explanations
+        text: >-
+          We explain what we find and what we suggest, in plain words, and you decide what happens next.
+      - title: Your comfort comes first
+        text: >-
+          Techniques are chosen with you, and you can pause or change them at any point.
+      - title: Honest referrals
+        text: >-
+          If we think another provider would be a better fit, we'll tell you and help you find one.
+  process:
+    headline: From first call to a plan that fits
+    steps:
+      - title: Request an appointment
+        text: >-
+          Call or use the form. Tell us briefly what brings you in and when you're available.
+      - title: Fill in a short history
+        text: >-
+          We send a short form before the visit, so you can use your time with us to talk and ask questions.
+      - title: Meet and talk
+        text: >-
+          Your chiropractor listens, asks questions and does a careful assessment.
+      - title: Choose a plan together
+        text: >-
+          We explain our recommendations, how many visits might make sense, and what you can do at home.
+      - title: Check in as we go
+        text: >-
+          We review how you're feeling at each visit and adjust the plan together. Results vary from person to person.
+  reviews:
+    headline: What patients say
+    note: >-
+      Sample reviews written for this demo. A live site would show real reviews
+      with a link to where they were posted.
+    items:
+      - quote: >-
+          I appreciated how much time we spent talking before anything else. Everything was explained clearly and
+          I never felt rushed or pressured.
+        name: Hannah B.
+        town: Harrow Ridge
+        job: first visit
+      - quote: >-
+          The desk and posture tips were practical and easy to follow. The front desk staff is friendly and
+          always helpful with scheduling.
+        name: Marcus T.
+        town: Alder Flats
+        job: posture guidance
+      - quote: >-
+          They were upfront about what to expect and checked in with me at every step. It's a calm, comfortable
+          place and I'd recommend it.
+        name: Elena V.
+        town: Juniper Bend
+        job: follow-up visits
+  service_area:
+    headline: "{city} and the towns around it"
+    text: >-
+      Our patients come from across the valley. The clinic has free parking and a step-free entrance.
+    towns:
+      - Harrow Ridge
+      - Alder Flats
+      - Juniper Bend
+      - Cottonwood Gap
+      - Sage Hollow
+      - Pinion Creek
+      - Elk Meadow
+      - Marlow
+      - Red Fork
+      - Somewhere else
+  faq:
+    headline: Questions patients ask us
+    items:
+      - question: What happens at a first visit?
+        answer: >-
+          A short conversation about your history and goals, an assessment, and a talk about whether chiropractic care
+          fits. See [your first visit](first-visit.html).
+      - question: Is chiropractic care right for everyone?
+        answer: >-
+          No. It isn't suitable for every person or every concern, and results vary. We'll tell you honestly if we think another
+          provider would be a better fit.
+      - question: Does it hurt?
+        answer: >-
+          Many people describe adjustments as pressure or a gentle stretch. Tell us if anything is uncomfortable. We can change
+          the technique or stop at any time.
+      - question: Do I need a referral?
+        answer: >-
+          Usually not, but it depends on your insurance. Call the front desk and they can explain.
+      - question: Do you take insurance?
+        answer: >-
+          Call us with your plan details and the front desk can explain what's covered. We also offer self-pay options.
+      - question: Is this a substitute for medical care?
+        answer: >-
+          No. We provide chiropractic care, not emergency or primary medical care. If you have severe symptoms or a medical emergency,
+          call 911 or go to the nearest emergency room.
+      - question: Can I bring someone with me?
+        answer: >-
+          Of course. Friends and family are welcome in the waiting area, and in the treatment room if you'd like.
+  bottom_banner:
+    headline: Ready to book a first visit?
+    text: >-
+      Send a request and the front desk will reply within one business day.
+
+# ---------- 6. EXTRA PAGE (the third page of the site) ---------------------------------
+# This page is linked from the menu and the dark band on the home page. Rewrite it
+# for any page that helps a customer get ready, like a checklist or a how-it-works page.
+feature:
+  slug: first-visit                    # page address: yoursite/<this-name>.html
+  nav_label: Your first visit          # word in the top menu
+  menu_label: Your first visit
+  title: Your first visit
+  meta_description: >-
+    What to expect at a first appointment with {company} in {city}, {state}: paperwork, a conversation,
+    an assessment and a plan you agree on.
+  intro: >-
+    A first visit is mostly a conversation. We listen, look carefully, explain what we find and only then talk
+    about next steps. Plan on about an hour.
+  call_button: Call
+  book_button: Request an appointment
+  checklist:
+    headline: What happens, step by step
+    items:
+      - title: A warm welcome
+        text: The front desk greets you, answers questions and gives you a short history form if you haven't already filled it in.
+      - title: A conversation
+        text: Your chiropractor asks about your history, your daily routine and what you'd like from care.
+      - title: An assessment
+        text: A careful look at posture, movement and comfort, with gentle checks. Nothing happens without your agreement.
+      - title: A talk about options
+        text: We explain what we found, whether chiropractic care seems suitable, and what a plan could look like.
+      - title: Your decision
+        text: You choose what's next. If you prefer to think it over, there's no pressure.
+    photo: /photos/firstvisit.jpg
+    photo_description: >-
+      Clinic reception desk with a clipboard of intake forms, a pen, a small plant and a glass of water
+    caption: Forms are short, and we help you with them.
+  signs:
+    headline: Before you come
+    intro: "A few things that make the visit go smoothly:"
+    items:
+      - Wear comfortable clothes you can move in
+      - Bring a list of medications and any relevant health records
+      - Write down questions or goals so you don't forget
+      - Tell us about any past injuries or health conditions
+      - Arrive ten minutes early to settle in
+    outro: >-
+      If you're pregnant, have had recent surgery, or are under a doctor's care, let us know when you book so we can
+      plan appropriately.
+    photo: /photos/assess.jpg
+    photo_description: Hands resting on an anatomical model of a spine beside a clipboard with a blank form
+    caption: We explain what we're doing and why.
+  steps:
+    headline: After your first visit
+    intro: Here's what you can expect after your first appointment.
+    items:
+      - title: A written summary
+        text: We note what we discussed and what we suggested, so you can review it at home.
+      - title: A few things to try
+        text: Simple tips for posture, movement or your workspace, written down so you can remember them.
+      - title: A follow-up if you'd like one
+        text: If you decide to continue, we'll set a time that works for you.
+      - title: A check-in
+        text: At each visit we ask how you're doing, and adjust the plan together.
+      - title: A referral if needed
+        text: If another provider would be a better fit, we'll tell you and help you find one.
+    note:
+      title: When to seek urgent medical care
+      text: >-
+        Call 911 or go to the nearest emergency room for chest pain, trouble breathing, sudden weakness or numbness,
+        loss of bladder or bowel control, or a serious injury. Chiropractic care is not a substitute for emergency
+        or primary medical care.
+
+# ---------- 7. REQUEST FORM PAGE ---------------------------------------------------------
+estimate:
+  title: Request an appointment
+  meta_description: >-
+    Request an appointment with {company} in {city}, {state}. New patients welcome. Call {phone}.
+  heading: Request an appointment
+  intro: >-
+    Tell us a little about what you're looking for. The front desk will reply within one business day to find
+    a time that works. This form is for non-urgent requests.
+  needs_legend: What would you like to book?
+  needs:                               # tap-to-choose options (value is what gets sent)
+    - New patient visit
+    - Follow-up visit
+    - Back or neck discomfort
+    - Posture or desk setup
+    - Movement guidance
+    - A question
+  selects:                             # up to two extra drop-down questions
+    - name: patient
+      label: Have you visited us before?
+      options: ["No, I'm new", "Yes, I'm a returning patient"]
+    - name: days
+      label: Preferred days
+      options: [No preference, Weekday mornings, Weekday afternoons, Friday morning]
+  radios:                              # extra choose-one questions
+    - name: contact
+      legend: How should we reach you?
+      options: [Phone call, Text message, Email]
+      default: Phone call
+    - name: time
+      legend: Best time to reach you
+      options:
+        - Morning
+        - Afternoon
+        - {value: Evening, label: After 5 PM}
+        - {value: Any, label: Any time}
+      default: Any
+  note_label: What brings you in?
+  note_hint: A sentence or two is plenty. For example "I'd like a first visit and some guidance on my desk setup". Please don't include detailed medical information on this form.
+  submit_label: Send request
+  done_title: Request received
+  done_text: Thanks. We have your request and the front desk will be in touch within one business day.
+  urgent:                              # the dark box beside the form
+    title: Is this an emergency?
+    text: Call 911 or go to the nearest emergency room for chest pain, trouble breathing, sudden weakness or numbness, or a serious injury. This form is for non-urgent requests only. For scheduling questions, the front desk is happy to help.
+  next_steps:
+    - The front desk replies within one business day.
+    - We find a time and send a short history form.
+    - You meet your chiropractor and talk it through.
+  ask_address: false                 # false = leave the street address box off the form
+
+# ---------- 8. CHAT HELPER ---------------------------------------------------------------
+# The little chat button answers common questions from the text below (in demo mode, no AI,
+# nothing is sent anywhere). "k" = words a visitor might type, "a" = the answer,
+# "n" = optional follow-up question ("c: true" also offers to leave contact details).
+chat:
+  greeting: Hi! Ask about a first visit, adjustments, posture guidance, hours or how to request an appointment.
+  fallback: I'm not sure about that one. Leave your details below and the front desk will get back to you, or call {phone}.
+  leadAsk: Happy to help. Leave your name and a phone number or email below and the front desk will be in touch.
+  leadThanks: Thanks{name}! On the live site, your details would go to the front desk by email and someone would get back to you to find a time.
+  noItem: I don't see "{thing}" listed on this site, so I can't answer that. Leave your details below and the front desk will get back to you.
+  noItemGeneric: I don't see that on this site, but the front desk can answer it. Leave your details below and they'll get back to you.
+  contactIntro: The front desk will get back to you.
+  noteHint: Tell us briefly what you'd like to book. Please don't share detailed medical information here. (300 characters max)
+  no_price: The site doesn't list prices. Leave your details below, or call the front desk, and they'll explain.
+  items:                               # answers about specific services
+    - k: [first, visit, new patient, new, expect, appointment, what happens]
+      a: A first visit is mostly a conversation and a careful assessment. See [your first visit](first-visit.html).
+    - k: [assessment, assess, posture, spine, spinal, exam, history]
+      a: We start with a conversation and a careful look at how you stand, sit and move. See [assessments](./#assessment).
+    - k: [adjust, adjustment, adjustments, gentle, crack, popping, technique, hurt]
+      a: Adjustments are chosen with you, from light to more traditional, and you can ask us to stop at any time. See [gentle adjustments](./#adjustments).
+    - k: [desk, ergonomic, ergonomics, workspace, chair, sitting, screen, computer]
+      a: We share practical tips for your chair, screen and routine. See [posture and desk setup](./#posture).
+    - k: [movement, stretch, stretches, exercise, exercises, strengthening, mobility]
+      a: We show simple stretches and strengthening ideas to do at home. See [movement guidance](./#movement).
+    - k: [request, schedule, book, booking]
+      free: true
+      a: You can request an appointment on [the appointment page](estimate.html), and the front desk will reply within one business day.
+      contact: true
+  answers:                             # general answers; "priority: true" is checked first
+    - k: [hour, open, close, friday, saturday, sunday, weekend, when]
+      a: "The office is open {hours}."
+      n: {q: "Want to request an appointment?", c: true}
+    - k: [price, cost, how much, expensive, rates, fee, fees]
+      a: The site doesn't list prices. Call the front desk or leave your details and they'll explain. See [the FAQ](./#faq).
+      n: {q: "Want the front desk to get back to you?", c: true}
+    - k: [insurance, referral, coverage, covered, medicare]
+      a: It depends on your plan. Call the front desk with your plan details and they can explain what's covered.
+      n: {q: "Want the front desk to call you?", c: true}
+    - k: [emergency, urgent, severe, numbness, weakness, chest, 911]
+      a: For chest pain, trouble breathing, sudden weakness or numbness, or a serious injury, call 911 or go to the nearest emergency room. We're not an emergency service.
+    - k: [area, where, parking, park, address, location, directions]
+      a: We're at {street}, {city}, with free parking and a step-free entrance. See [visit us](./#area).
+    - k: [phone, call, contact, email, text]
+      a: Call {phone}, or email {email}.
+    - k: [hi, hello, hey]
+      a: Hi! Curious about a first visit, posture tips or how to request an appointment?
